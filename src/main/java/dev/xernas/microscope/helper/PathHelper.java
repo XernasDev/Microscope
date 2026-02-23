@@ -8,9 +8,7 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.charset.Charset;
 import java.nio.file.*;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 public class PathHelper {
 
@@ -32,12 +30,10 @@ public class PathHelper {
         return Files.newInputStream(path, StandardOpenOption.READ);
     }
 
-    public static List<Path> list(Path path) throws IOException {
-        List<Path> paths = new ArrayList<>();
+    public static Set<Path> list(Path path) throws IOException {
+        Set<Path> paths = new HashSet<>();
         try (DirectoryStream<Path> stream = Files.newDirectoryStream(path)) {
-            for (Path entry : stream) {
-                paths.add(entry);
-            }
+            for (Path entry : stream) paths.add(entry);
         }
         return paths;
     }
