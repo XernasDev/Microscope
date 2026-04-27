@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 
-public class ImageReader implements AutoCloseable{
+public class ImageReader implements AutoCloseable {
 
     private final InputStream in;
     private final BufferedImage image;
@@ -26,6 +26,7 @@ public class ImageReader implements AutoCloseable{
         ByteBuffer pixels = ByteBuffer.allocateDirect(width * height * Integer.BYTES);
         for (int i = 0; i < width * height; i++) {
             int pixel = pixelsRaw[i];
+            // & 0xFF applies a mask that ignores parasite bits from the shift
             pixels.put((byte) ((pixel >> 16) & 0xFF)); // Red
             pixels.put((byte) ((pixel >> 8) & 0xFF));  // Green
             pixels.put((byte) (pixel & 0xFF));         // Blue
