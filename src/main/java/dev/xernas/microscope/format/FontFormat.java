@@ -6,17 +6,23 @@ import java.util.Map;
 
 public class FontFormat {
 
+    private final int size;
     private final int lineHeight;
     private final int baseLine;
     private final int scaleW, scaleH;
     private final Map<Character, Glyph> glyphs = new HashMap<>();
 
-    public FontFormat(int lineHeight, int baseLine, int scaleW, int scaleH, List<Glyph> glyphs) {
+    public FontFormat(int size, int lineHeight, int baseLine, int scaleW, int scaleH, List<Glyph> glyphs) {
+        this.size = size;
         this.lineHeight = lineHeight;
         this.baseLine = baseLine;
         this.scaleW = scaleW;
         this.scaleH = scaleH;
         for (Glyph glyph : glyphs) this.glyphs.put(glyph.character(), glyph);
+    }
+
+    public int getSize() {
+        return size;
     }
 
     public int getLineHeight() {

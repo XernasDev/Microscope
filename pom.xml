@@ -6,7 +6,7 @@
 
     <groupId>dev.xernas</groupId>
     <artifactId>Microscope</artifactId>
-    <version>1.1.0</version>
+    <version>1.1.1</version>
 
     <name>Microscope</name>
     <description>A simple format helper and reader library</description>

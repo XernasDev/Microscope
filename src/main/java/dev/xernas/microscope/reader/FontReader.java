@@ -18,6 +18,7 @@ public class FontReader implements AutoCloseable {
         this.in = in;
         BufferedReader reader = new BufferedReader(new InputStreamReader(in));
 
+        int size = 0;
         int lineHeight = 0;
         int baseLine = lineHeight;
         int scaleW = 0;
@@ -30,6 +31,9 @@ public class FontReader implements AutoCloseable {
         while (line != null) {
             FontLine fontLine = new FontLine(line);
             switch (fontLine.getType().toLowerCase()) {
+                case "info" -> {
+                    size = fontLine.getIntValue("size");
+                }
                 case "common" -> {
                     lineHeight = fontLine.getIntValue("lineHeight");
                     baseLine = fontLine.getIntValue("base");
@@ -56,11 +60,11 @@ public class FontReader implements AutoCloseable {
             line = reader.readLine();
         }
 
-        if (lineHeight == 0 || scaleW == 0 || scaleH == 0 || charsSize == 0 || charsSize != glyphList.size()) {
+        if (size == 0 || lineHeight == 0 || scaleW == 0 || scaleH == 0 || charsSize == 0 || charsSize != glyphList.size()) {
             throw new MicroscopeException("Incorrect font file format");
         }
 
-        this.format = new FontFormat(lineHeight, baseLine, scaleW, scaleH, glyphList);
+        this.format = new FontFormat(size, lineHeight, baseLine, scaleW, scaleH, glyphList);
     }
 
     public FontFormat getFormat() {
